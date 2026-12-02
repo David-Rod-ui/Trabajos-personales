@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BolcheGYM - Rutina Principiantes</title>
+    <!-- Importar Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importar Fuente Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-black': '#0a0a0a',
+                        'bolche-red': '#d32f2f',
+                        'bolche-gold': '#ffc107',
+                        'card-bg': '#111111'
+                    },
+                    fontFamily: {
+                        'brutal': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Utilidades Brutalistas */
+        .brutal-border-red { border: 6px solid #d32f2f; }
+        .brutal-border-gold { border: 6px solid #ffc107; }
+        .brutal-border-black { border: 4px solid #000000; }
+        
+        .brutal-shadow-red { box-shadow: 8px 8px 0px #d32f2f; }
+        .brutal-shadow-gold { box-shadow: 8px 8px 0px #ffc107; }
+        .brutal-shadow-black { box-shadow: 6px 6px 0px #000000; }
+
+        .brutal-card {
+            background-color: #111111;
+            border: 6px solid #d32f2f;
+            transition: transform 0.1s ease;
+        }
+
+        .brutal-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px #d32f2f;
+        }
+
+        /* Pestañas de Navegación */
+        .tab-btn {
+            background-color: #111111;
+            color: #888888;
+            border: 4px solid #333333;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .tab-btn:hover {
+            color: #ffffff;
+            border-color: #ffc107;
+        }
+
+        .tab-btn.active {
+            background-color: #d32f2f;
+            color: #ffffff;
+            border-color: #d32f2f;
+            box-shadow: 6px 6px 0px #ffc107;
+            transform: translate(-2px, -2px);
+        }
+
+        /* Listas numeradas */
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #d32f2f;
+            color: white;
+            font-weight: 900;
+            border: 3px solid #000;
+            flex-shrink: 0;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER BRUTALISTA -->
+    <header class="bg-card-bg brutal-border-red border-x-0 border-t-0 border-b-8 pt-12 pb-8 px-4 flex flex-col items-center text-center">
+        <!-- Logo solicitado -->
+        <img src="logo.webp" alt="BolcheGYM Logo" style="max-width: 250px; border: 4px solid #ffc107;" class="mb-6 brutal-shadow-red">
+        
+        </h1>
+        <div class="bg-bolche-gold text-black px-6 py-2 text-2xl font-black uppercase tracking-widest brutal-border-black brutal-shadow-red inline-block">
+            Rutina Principiantes
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="bg-black sticky top-0 z-50 border-b-4 border-zinc-900 shadow-xl">
+        <div class="max-w-6xl mx-auto px-4 overflow-x-auto hide-scrollbar">
+            <div class="flex gap-4 py-4 md:justify-center">
+                <button class="tab-btn active font-black text-lg md:text-xl px-6 py-3 uppercase whitespace-nowrap" data-target="guia">Guía Rápida</button>
+                <button class="tab-btn font-black text-lg md:text-xl px-6 py-3 uppercase whitespace-nowrap" data-target="dia1">Día 1</button>
+                <button class="tab-btn font-black text-lg md:text-xl px-6 py-3 uppercase whitespace-nowrap" data-target="dia2">Día 2</button>
+                <button class="tab-btn font-black text-lg md:text-xl px-6 py-3 uppercase whitespace-nowrap" data-target="dia3">Día 3</button>
+                <button class="tab-btn font-black text-lg md:text-xl px-6 py-3 uppercase whitespace-nowrap" data-target="dia4">Día 4</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-10 flex-grow">
+        
+        <!-- SECCIÓN: GUÍA RÁPIDA -->
+        <section id="guia" class="tab-content space-y-10">
+            <!-- Intro -->
+            <div class="bg-card-bg brutal-border-gold p-6 md:p-10 brutal-shadow-gold">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6 uppercase">
+                    ¡Bienvenido a <span class="text-bolche-red">BolcheGYM!</span>
+                </h2>
+                <p class="text-xl md:text-2xl font-bold text-gray-300 leading-tight mb-8">
+                    Tu objetivo principal ahora es aprender, disfrutar y que tu cuerpo se vaya haciendo más fuerte poco a poco. Hemos diseñado este plan para que te sientas seguro y notes cómo mejoras día a día.
+                </p>
+                <div class="bg-black brutal-border-red p-6 brutal-shadow-red">
+                    <h3 class="text-3xl font-black text-bolche-gold mb-4 uppercase">Sistema Rotativo</h3>
+                    <p class="text-lg md:text-xl font-bold text-gray-400">
+                        No hay días fijos (no importa si es lunes o jueves). Funciona con un sistema rotativo de 4 rutinas. Sigues el orden, vayas los días que vayas. ¡Si un día acabas el Día 4, el siguiente vuelves al Día 1!
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 Reglas de Oro -->
+            <div class="bg-bolche-red brutal-border-black p-6 md:p-10 brutal-shadow-black">
+                <h2 class="text-4xl md:text-5xl font-black text-bolche-gold mb-8 uppercase text-center brutal-shadow-black" style="text-shadow: 4px 4px 0px #000;">
+                    Las 3 Reglas de Oro
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-black p-6 brutal-border-gold">
+                        <div class="text-bolche-gold text-6xl font-black mb-4">1</div>
+                        <h3 class="text-2xl font-black text-white uppercase mb-2">Calienta Siempre</h3>
+                        <p class="text-gray-400 font-bold">Realiza el primer ejercicio con menos peso del que te vayas a poner para trabajar.</p>
+                    </div>
+                    <div class="bg-black p-6 brutal-border-gold">
+                        <div class="text-bolche-gold text-6xl font-black mb-4">2</div>
+                        <h3 class="text-2xl font-black text-white uppercase mb-2">Elige Bien el Peso</h3>
+                        <p class="text-gray-400 font-bold">Que sea fácil al principio, pero que cueste el final sin perder la postura. La técnica manda.</p>
+                    </div>
+                    <div class="bg-black p-6 brutal-border-gold">
+                        <div class="text-bolche-gold text-6xl font-black mb-4">3</div>
+                        <h3 class="text-2xl font-black text-white uppercase mb-2">Agua y Oxígeno</h3>
+                        <p class="text-gray-400 font-bold">Bebe pequeños sorbos entre ejercicios. Nunca aguantes la respiración al hacer el esfuerzo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECCIÓN: DÍA 1 -->
+        <section id="dia1" class="tab-content hidden space-y-8">
+            <div>
+                <h2 class="text-5xl md:text-6xl font-black text-white uppercase mb-2">DÍA 1</h2>
+                <h3 class="text-3xl font-black text-bolche-gold uppercase tracking-wider mb-6">Torso (Pecho, Espalda y Brazos)</h3>
+                <div class="bg-black brutal-border-gold p-4 brutal-shadow-gold inline-block">
+                    <p class="text-xl font-black text-bolche-red uppercase">NOTA: Hoy alternamos ejercicios de empujar y tirar para que tus músculos descansen mejor.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Ejercicio 1 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">1. Press de Pecho con Mancuernas</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Túmbate en el banco con una mancuerna en cada mano, a los lados de tu pecho.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Empuja las mancuernas hacia arriba soltando el aire, hasta estirar los brazos.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Bájalas despacio hasta que vuelvan a estar a la altura de tu pecho.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Mantén los pies bien apoyados en el suelo para no perder el equilibrio.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=press+de+banca+con+mancuernas+principiantes" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 2 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">2. Jalón al Pecho en Máquina</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate y ajusta el rodillo para que tus piernas queden bien sujetas.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Agarra la barra con las manos más separadas que los hombros.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Tira de la barra hacia tu pecho (sacando pecho) y sube los brazos despacio.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Mantén la espalda recta y no te balancees hacia atrás al tirar.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=tecnica+jalon+al+pecho" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 3 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">3. Aperturas de Pecho (Máquina)</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate con la espalda bien pegada al respaldo de la máquina.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Apoya los brazos en las almohadillas o asas con los codos un poco doblados.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Cierra los brazos hacia el centro apretando el pecho y ábrelos despacio.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">No estires los brazos del todo, mantenlos ligeramente flexionados al abrir.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=aperturas+maquina+peck+deck" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 4 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">4. Dominadas Asistidas</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Sube a la máquina y apoya las rodillas (a más peso en placas, más te ayuda).</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Agarra las asas superiores con las manos bien separadas.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Tira con fuerza para subir hasta pasar tu barbilla y baja despacio.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">No te dejes caer de golpe al bajar, controla la bajada todo el tiempo.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=como+usar+maquina+dominadas+asistidas" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 5 -->
+                <article class="brutal-card p-6 flex flex-col h-full lg:col-span-2">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">5. Flexión de Brazos (Bíceps)</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-grow mb-6">
+                        <ol class="space-y-4">
+                            <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Ponte de pie con una mancuerna ligera en cada mano.</span></li>
+                            <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Pega los codos a tus costillas y no los muevas de ahí.</span></li>
+                            <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Dobla los codos para subir las mancuernas hacia los hombros y bájalas despacio.</span></li>
+                        </ol>
+                        <div class="flex flex-col justify-end">
+                            <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                                <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                                <span class="text-black font-bold text-lg">No des tirones con la espalda; solo deben moverse tus brazos.</span>
+                            </div>
+                            <a href="https://www.youtube.com/results?search_query=curl+de+biceps+mancuernas+principiantes" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: DÍA 2 -->
+        <section id="dia2" class="tab-content hidden space-y-8">
+            <div>
+                <h2 class="text-5xl md:text-6xl font-black text-white uppercase mb-2">DÍA 2</h2>
+                <h3 class="text-3xl font-black text-bolche-gold uppercase tracking-wider mb-6">Piernas y Abdomen</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Ejercicio 1 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">1. Prensa de Piernas Sentada</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate y pon los pies en la plataforma a la anchura de tus hombros.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Quita el seguro y dobla las piernas despacio hacia tu pecho.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Empuja la plataforma con toda la planta del pie hasta estirar las piernas.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Al empujar, nunca bloquees (estires del todo) las rodillas de golpe.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=prensa+de+piernas+horizontal+tecnica" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 2 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">2. Extensión de Cuádriceps</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate con la espalda apoyada y ajusta el rodillo sobre tus empeines.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Estira las piernas hacia arriba lentamente.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Aguanta un segundo arriba y baja el peso despacio y con control.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Controla la bajada, no dejes que el peso caiga de golpe por gravedad.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=extension+de+cuadriceps+maquina" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 3 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">3. Gemelos de Pie</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">12 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Ponte de pie y apoya las manos en la pared para no perder equilibrio.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Levanta los talones del suelo para ponerte de puntillas lo más alto que puedas.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Baja los talones al suelo muy despacio.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Haz el movimiento lento y controlado; nada de rebotar o dar saltitos.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=elevacion+de+gemelos+de+pie" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 4 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">4. Plancha (Rodillas)</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">20 Seg</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Apoya los antebrazos y las rodillas en una colchoneta de suelo.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Mantén la espalda recta y aprieta el abdomen (como si fueras a toser).</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Aguanta en esa postura fija sin moverte durante 20 segundos.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">No dejes que la cadera se hunda hacia el suelo ni levantes mucho el culo.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=plancha+abdominal+rodillas+apoyadas" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: DÍA 3 -->
+        <section id="dia3" class="tab-content hidden space-y-8">
+            <div>
+                <h2 class="text-5xl md:text-6xl font-black text-white uppercase mb-2">DÍA 3</h2>
+                <h3 class="text-3xl font-black text-bolche-gold uppercase tracking-wider mb-6">Torso (Pecho, Hombros, Espalda)</h3>
+                <div class="bg-black brutal-border-gold p-4 brutal-shadow-gold inline-block">
+                    <p class="text-xl font-black text-bolche-red uppercase">NOTA: Hoy alternamos ejercicios de empujar y tirar para que tus músculos descansen mejor.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Ejercicio 1 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">1. Empuje de Pecho en Máquina</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate con la espalda bien pegada al respaldo y los pies planos en el suelo.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Agarra las asas a la altura de tu pecho.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Empuja hacia adelante soltando el aire, y vuelve despacio a la posición inicial.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">No separes la cabeza ni la espalda del respaldo al realizar el empuje.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=press+de+pecho+maquina+sentado" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 2 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">2. Remo Sentado en Máquina</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate de frente a la máquina y apoya el pecho firmemente en el cojín delantero.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Agarra las asas y tira hacia atrás llevando los codos hacia tus costillas.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Vuelve a estirar los brazos hacia adelante de forma lenta y controlada.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Mantén los hombros relajados y abajo, no los encojas hacia las orejas.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=remo+en+maquina+espalda" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 3 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">3. Empuje de Hombros (Máquina)</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate con la espalda recta y agarra las asas a los lados de tu cabeza.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Empuja los brazos hacia el techo con fuerza.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Baja despacio hasta que las manos vuelvan a la altura de tus orejas.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">No arquees la zona baja de la espalda al empujar el peso hacia arriba.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=press+de+hombros+maquina" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 4 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">4. Jalón Agarre Cerrado</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate en la polea alta y asegura el maneral en forma de triángulo.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Agarra el triángulo y tira de él hacia la zona baja de tu pecho sacando pecho.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Estira los brazos hacia arriba de forma lenta y controlada.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Echa los hombros un poco hacia atrás y saca pecho al tirar del peso.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=jalon+al+pecho+agarre+cerrado" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 5 -->
+                <article class="brutal-card p-6 flex flex-col h-full lg:col-span-2">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">5. Extensión de Tríceps (Polea)</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-grow mb-6">
+                        <ol class="space-y-4">
+                            <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Ponte frente a la polea y agarra la cuerda o barra pequeña.</span></li>
+                            <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Pega los codos al cuerpo; esta será tu posición fija que no debe moverse.</span></li>
+                            <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Empuja la cuerda hacia abajo hasta estirar los brazos por completo y sube despacio.</span></li>
+                        </ol>
+                        <div class="flex flex-col justify-end">
+                            <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                                <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                                <span class="text-black font-bold text-lg">Mantén los codos pegados a las costillas todo el tiempo; no los subas.</span>
+                            </div>
+                            <a href="https://www.youtube.com/results?search_query=extension+triceps+polea" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: DÍA 4 -->
+        <section id="dia4" class="tab-content hidden space-y-8">
+            <div>
+                <h2 class="text-5xl md:text-6xl font-black text-white uppercase mb-2">DÍA 4</h2>
+                <h3 class="text-3xl font-black text-bolche-gold uppercase tracking-wider mb-6">Piernas y Abdomen</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Ejercicio 1 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">1. Sentadilla Libre</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Ponte de pie con los pies separados a la anchura de tus hombros.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Dobla las rodillas y echa la cadera hacia atrás, como si fueras a sentarte.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Empuja fuerte el suelo con toda la planta de los pies para volver a subir.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Mantén la espalda recta y que tus talones nunca se levanten del suelo.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=sentadilla+libre+tecnica" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 2 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">2. Máquina Hip Thrust</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate, apoya la parte alta de la espalda y abróchate el cinturón sobre la cadera.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Apoya bien los pies en el suelo, separados a la anchura de los hombros.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Empuja con los pies para levantar la cadera hacia el techo y baja despacio.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Empuja siempre pisando fuerte con los talones, nunca con las puntas de los pies.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=como+usar+maquina+hip+thrust" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 3 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">3. Isquiotibiales (Máquina)</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Siéntate de forma que el rodillo acolchado quede justo por encima de tus talones.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Empuja el rodillo hacia abajo y hacia atrás con fuerza, doblando las rodillas.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Estira las piernas despacio y reteniendo el peso para volver a la posición inicial.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Haz el movimiento suave y no dejes que el peso suba de golpe tirando de ti.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=curl+isquiotibiales+sentado" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+
+                <!-- Ejercicio 4 -->
+                <article class="brutal-card p-6 flex flex-col h-full">
+                    <h4 class="text-3xl font-black text-bolche-gold uppercase mb-4">4. Abdominales Básicos</h4>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">3 Series</span>
+                        <span class="bg-bolche-red text-white px-3 py-1 font-black brutal-border-black text-lg uppercase">10 Reps</span>
+                        <span class="bg-bolche-gold text-black px-3 py-1 font-black brutal-border-black text-lg uppercase">Descanso: 1.5 Min</span>
+                    </div>
+                    <ol class="space-y-4 mb-6 flex-grow">
+                        <li class="flex gap-4 items-start"><span class="step-number">1</span><span class="font-bold text-lg text-gray-300 pt-1">Túmbate boca arriba en el suelo con las rodillas dobladas y plantas apoyadas.</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">2</span><span class="font-bold text-lg text-gray-300 pt-1">Pon las manos cruzadas en el pecho (sin tirar nunca del cuello).</span></li>
+                        <li class="flex gap-4 items-start"><span class="step-number">3</span><span class="font-bold text-lg text-gray-300 pt-1">Levanta solo los hombros del suelo apretando fuerte la tripa y vuelve a bajar.</span></li>
+                    </ol>
+                    <div class="bg-bolche-gold brutal-border-black p-4 mb-6">
+                        <strong class="block text-black font-black text-xl mb-1 uppercase">Consejo de Seguridad:</strong>
+                        <span class="text-black font-bold text-lg">Mantén la mirada hacia el techo todo el tiempo para no forzar el cuello.</span>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=abdominales+crunch+tecnica" target="_blank" class="block w-full bg-bolche-red text-white text-center py-4 font-black text-2xl uppercase brutal-border-black hover:bg-white hover:text-bolche-red transition-colors">Ver Vídeo</a>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LOGICA JAVASCRIPT VANILLA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // 1. Quitar 'active' a todos los botones
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // 2. Ocultar todos los contenidos
+                    contents.forEach(c => c.classList.add('hidden'));
+
+                    // 3. Activar el boton clickeado
+                    tab.classList.add('active');
+                    // 4. Mostrar el contenido correspondiente
+                    const targetId = tab.getAttribute('data-target');
+                    const targetContent = document.getElementById(targetId);
+                    
+                    if (targetContent) {
+                        targetContent.classList.remove('hidden');
+                        // Resetear scroll para la nueva vista
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
